@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>Hameed Ur Rehman — Developer & Systems Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -161,7 +163,14 @@ nav.scrolled {
 
 /* Header improvements: spacing, focus, and mobile-friendly tweaks */
 .nav { align-items: center; }
-.hamburger { padding: 10px; border-radius: 6px; }
+.hamburger {
+  padding: 10px;
+  border-radius: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
 .hamburger:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
 .hero { padding-top: 6.25rem; }
 
@@ -936,8 +945,19 @@ footer p {
 @media (max-width: 600px) {
   .proj-grid { grid-template-columns: 1fr; }
   .stats-row { grid-template-columns: repeat(2,1fr); }
-  .hero-title { font-size: clamp(2.2rem, 13vw, 3.5rem); }
+  .hero-title { font-size: clamp(2rem, 10vw, 3rem); }
   .filter-tabs { display: none; }
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -951,12 +971,12 @@ footer p {
 <div id="cursor-ring" aria-hidden="true"></div>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
-  <a href="#about" onclick="closeMobile()">About</a>
-  <a href="#experience" onclick="closeMobile()">Experience</a>
-  <a href="#skills" onclick="closeMobile()">Skills</a>
-  <a href="#education" onclick="closeMobile()">Education</a>
-  <a href="#contact" onclick="closeMobile()">Contact</a>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-hidden="true" inert>
+  <a href="#about" onclick="closeMobile(false)">About</a>
+  <a href="#experience" onclick="closeMobile(false)">Experience</a>
+  <a href="#skills" onclick="closeMobile(false)">Skills</a>
+  <a href="#education" onclick="closeMobile(false)">Education</a>
+  <a href="#contact" onclick="closeMobile(false)">Contact</a>
 </div>
 
 <!-- NAV -->
@@ -975,6 +995,7 @@ footer p {
   </button>
 </nav>
 
+<main id="main">
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg">
@@ -1198,7 +1219,7 @@ footer p {
     <div>
       <div class="edu-degree">BSc (Hons) Computer Science</div>
       <div class="edu-school">University of Portsmouth</div>
-      <div class="edu-grade">Python, JavaScript, SQL, data management, software fundamentals · Left after two years to pursue full-time professional work</div>
+      <div class="edu-grade">Python, JavaScript, SQL, data management, software fundamentals</div>
     </div>
     <div class="edu-year">2021<br>— 2024</div>
   </div>
@@ -1263,6 +1284,7 @@ footer p {
     </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1331,40 +1353,50 @@ sections.forEach(s => io.observe(s));
 // ── HAMBURGER / MOBILE MENU ──
 const hb = document.getElementById('hamburger');
 const mm = document.getElementById('mobileMenu');
+const mainEl = document.getElementById('main');
+const footerEl = document.querySelector('footer');
 let menuOpen = false;
 
-hb.addEventListener('click', () => {
-  menuOpen = !menuOpen;
-  hb.classList.toggle('open', menuOpen);
-  mm.classList.toggle('open', menuOpen);
-  hb.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
-  mm.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
-  document.body.style.overflow = menuOpen ? 'hidden' : '';
-  if (menuOpen) {
-    // focus first link for keyboard users
-    const first = mm.querySelector('a');
-    if (first) first.focus();
-  }
-});
+function openMobile() {
+  menuOpen = true;
+  hb.classList.add('open');
+  mm.classList.add('open');
+  hb.setAttribute('aria-expanded', 'true');
+  mm.setAttribute('aria-hidden', 'false');
+  mm.inert = false;
+  // trap focus inside the dialog while it's open
+  if (mainEl) mainEl.inert = true;
+  if (footerEl) footerEl.inert = true;
+  document.body.style.overflow = 'hidden';
+  const first = mm.querySelector('a');
+  if (first) first.focus();
+}
 
-hb.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault(); hb.click();
-  }
-});
-
-function closeMobile() {
+function closeMobile(returnFocus = true) {
   menuOpen = false;
   hb.classList.remove('open');
   mm.classList.remove('open');
   hb.setAttribute('aria-expanded', 'false');
   mm.setAttribute('aria-hidden', 'true');
+  mm.inert = true;
+  if (mainEl) mainEl.inert = false;
+  if (footerEl) footerEl.inert = false;
   document.body.style.overflow = '';
+  if (returnFocus) hb.focus();
 }
+
+hb.addEventListener('click', () => {
+  if (menuOpen) closeMobile(); else openMobile();
+});
+
+// Close on Escape while the mobile menu is open
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuOpen) closeMobile();
+});
 
 // Close mobile if user resizes to wide screen
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 900 && menuOpen) closeMobile();
+  if (window.innerWidth > 900 && menuOpen) closeMobile(false);
 });
 
 // ── SCROLL REVEAL ──
