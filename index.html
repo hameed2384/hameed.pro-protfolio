@@ -159,6 +159,18 @@ nav.scrolled {
 }
 .mobile-menu a:hover { color: var(--accent); }
 
+/* Header improvements: spacing, focus, and mobile-friendly tweaks */
+.nav { align-items: center; }
+.hamburger { padding: 10px; border-radius: 6px; }
+.hamburger:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero { padding-top: 6.25rem; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 5rem; }
+  .mobile-menu a { font-size: 1.8rem; padding: 0.5rem 0; }
+  .nav-cta { display: none; }
+}
+
 /* ─── HERO ─── */
 .hero {
   min-height: 100svh;
@@ -939,7 +951,7 @@ footer p {
 <div id="cursor-ring" aria-hidden="true"></div>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
   <a href="#about" onclick="closeMobile()">About</a>
   <a href="#experience" onclick="closeMobile()">Experience</a>
   <a href="#skills" onclick="closeMobile()">Skills</a>
@@ -1325,8 +1337,20 @@ hb.addEventListener('click', () => {
   menuOpen = !menuOpen;
   hb.classList.toggle('open', menuOpen);
   mm.classList.toggle('open', menuOpen);
-  hb.setAttribute('aria-expanded', menuOpen);
+  hb.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
+  mm.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
   document.body.style.overflow = menuOpen ? 'hidden' : '';
+  if (menuOpen) {
+    // focus first link for keyboard users
+    const first = mm.querySelector('a');
+    if (first) first.focus();
+  }
+});
+
+hb.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault(); hb.click();
+  }
 });
 
 function closeMobile() {
@@ -1334,8 +1358,14 @@ function closeMobile() {
   hb.classList.remove('open');
   mm.classList.remove('open');
   hb.setAttribute('aria-expanded', 'false');
+  mm.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 }
+
+// Close mobile if user resizes to wide screen
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900 && menuOpen) closeMobile();
+});
 
 // ── SCROLL REVEAL ──
 const reveals = document.querySelectorAll('.reveal');
