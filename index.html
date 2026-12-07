@@ -497,6 +497,19 @@ section { padding: 7rem 3rem; }
 }
 .cap-list li:hover .cap-arrow { transform: translateX(4px); }
 
+/* ─── BUILT ─── */
+.built { background: var(--bg2); }
+.built-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); max-width: 1100px; }
+.built-card { background: var(--bg2); padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem; color: inherit; text-decoration: none; transition: background 0.4s var(--ease); }
+a.built-card:hover { background: var(--bg3); }
+.built-tag { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.built-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--white); letter-spacing: -0.01em; }
+.built-card p { font-size: 0.95rem; color: #8f8a80; line-height: 1.65; flex: 1; }
+a.built-card:hover p { color: var(--text); }
+.built-stack { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; }
+.built-link { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 800px) { .built-grid { grid-template-columns: 1fr; } .built-card { padding: 2rem 1.5rem; } }
+
 /* ─── EXPERIENCE ─── */
 .experience { background: var(--bg); }
 .exp-timeline { max-width: 900px; }
@@ -975,6 +988,7 @@ footer p {
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-hidden="true" inert>
   <a href="#about" onclick="closeMobile(false)">About</a>
   <a href="#experience" onclick="closeMobile(false)">Experience</a>
+  <a href="#built" onclick="closeMobile(false)">Built</a>
   <a href="#skills" onclick="closeMobile(false)">Skills</a>
   <a href="#education" onclick="closeMobile(false)">Education</a>
   <a href="#contact" onclick="closeMobile(false)">Contact</a>
@@ -986,6 +1000,7 @@ footer p {
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#built">Built</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1006,13 +1021,13 @@ footer p {
   </div>
 
   <div class="hero-content">
-    <div class="hero-eyebrow"><span>Developer · Creator · Systems Builder · Sheffield, UK</span></div>
+    <div class="hero-eyebrow"><span>Broadcast Engineer · Developer · Systems Builder · Sheffield, UK</span></div>
     <h1 class="hero-title" aria-label="Hameed Ur Rehman">
       <span class="hero-title-line"><span class="hero-title-inner l1">Hameed</span></span>
       <span class="hero-title-line"><span class="hero-title-inner l2"><em>Ur</em></span></span>
       <span class="hero-title-line"><span class="hero-title-inner l3">Rehman</span></span>
     </h1>
-    <p class="hero-desc">Full Stack Developer, Digital Branding & Technical Operations. I build systems — and I live by the idea that there is nothing in this world that cannot be done more effectively through the use of them.</p>
+    <p class="hero-desc">Broadcast Engineering, Technical Operations & Automation. Full stack developer. I build systems — and I live by the idea that there is nothing in this world that cannot be done more effectively through the use of them.</p>
     <div class="hero-cta">
       <a href="#experience" class="btn btn-primary">View Experience</a>
       <a href="#contact" class="btn btn-secondary">Get in Touch</a>
@@ -1095,10 +1110,26 @@ footer p {
   <h2 class="s-title reveal">Work <em>History</em></h2>
   <div class="exp-timeline">
 
+    <!-- BMW Financial Services -->
+    <div class="exp-item">
+      <div>
+        <div class="exp-date reveal">Nov 2026<br>— Present</div>
+        <div class="exp-company reveal">BMW Financial Services · UK</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="reveal">Financial Services Agent (in training)</h3>
+        <ul>
+          <li class="reveal">Training in vehicle finance for private and business customers through BMW Financial Services</li>
+          <li class="reveal">Passed the FLA Specialist Automotive Finance (SAF) Expert Test: finance products, regulation and treating customers fairly</li>
+        </ul>
+        <span class="exp-badge reveal">SAF Expert Certified</span>
+      </div>
+    </div>
+
     <!-- Pearson -->
     <div class="exp-item">
       <div>
-        <div class="exp-date reveal">May 2026<br>— Present</div>
+        <div class="exp-date reveal">May 2026<br>— Aug 2026</div>
         <div class="exp-company reveal">Pearson · UK</div>
       </div>
       <div class="exp-body">
@@ -1136,7 +1167,7 @@ footer p {
         <div class="exp-company reveal">VOI Radio · UK</div>
       </div>
       <div class="exp-body">
-        <h3 class="reveal">CRM Manager & Technical / System Support</h3>
+        <h3 class="reveal">Broadcast Engineer, CRM Manager & Technical / System Support</h3>
         <ul>
           <li class="reveal">Brought in as an intern to scope CRM for guest contact — grew into leading a full Zoho implementation with direct collaboration from Zoho experts</li>
           <li class="reveal">Achieved official Zoho Certification with specialisms in CRM and Campaigning</li>
@@ -1168,10 +1199,45 @@ footer p {
   </div>
 </section>
 
+<!-- BUILT -->
+<section class="built" id="built" style="position:relative;">
+  <div class="section-counter" aria-hidden="true">03</div>
+  <div class="s-label">03 — Built</div>
+  <h2 class="s-title reveal">Things I've<br><em>Built</em></h2>
+  <div class="built-grid">
+    <a class="built-card reveal" href="https://ricochet-studio.vercel.app" target="_blank" rel="noopener">
+      <div class="built-tag">Live · Web app</div>
+      <h3>Ricochet Studio</h3>
+      <p>Add any song and a ball bounces exactly on the beat, then export a vertical reel for TikTok, Reels and Shorts. Beat detection, physics and video export, all in the browser.</p>
+      <div class="built-stack">JavaScript · Web Audio · Canvas · Vercel</div>
+      <span class="built-link">Open it →</span>
+    </a>
+    <a class="built-card reveal" href="https://be.indifferentapp.com" target="_blank" rel="noopener">
+      <div class="built-tag">Live · Platform</div>
+      <h3>Indifferent</h3>
+      <p>A debate platform: argue live on camera with someone who actually disagrees with you, or against an AI sparring partner that scores your arguments.</p>
+      <div class="built-stack">React · Python · LiveKit video · AI</div>
+      <span class="built-link">Open it →</span>
+    </a>
+    <div class="built-card reveal">
+      <div class="built-tag">Automation · Media</div>
+      <h3>Automated Video Studio</h3>
+      <p>A pipeline that takes a script to a finished short: AI voice with per-line pacing, animated scenes rendered in React, broadcast-standard loudness mastering (-14 LUFS) and scheduled posting to YouTube and Instagram.</p>
+      <div class="built-stack">Python · Remotion · FFmpeg · YouTube API</div>
+    </div>
+    <div class="built-card reveal">
+      <div class="built-tag">Systems · Personal</div>
+      <h3>Sidequest HQ</h3>
+      <p>My own command centre, running on a home server: swipe decks for decisions, push notifications to my phone, and a job tracker that tailors CVs and applications automatically.</p>
+      <div class="built-stack">Python · PWA · Web Push · Task automation</div>
+    </div>
+  </div>
+</section>
+
 <!-- SKILLS -->
 <section class="skills" id="skills" style="position:relative;">
-  <div class="section-counter" aria-hidden="true">03</div>
-  <div class="s-label">03 — Skills</div>
+  <div class="section-counter" aria-hidden="true">04</div>
+  <div class="s-label">04 — Skills</div>
   <h2 class="s-title reveal">Technical<br><em>Stack</em></h2>
   <div class="skills-layout">
     <div>
@@ -1187,6 +1253,9 @@ footer p {
         <div class="skill-group-title reveal">Platforms & Tools</div>
         <div class="skill-row reveal"><span class="skill-name">Zoho CRM & Campaign</span><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
         <div class="skill-row reveal"><span class="skill-name">Brevo / SendInBlue</span><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+        <div class="skill-row reveal"><span class="skill-name">Microsoft 365 (Excel, Word, PowerPoint)</span><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-row reveal"><span class="skill-name">Microsoft Azure</span><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+        <div class="skill-row reveal"><span class="skill-name">Microsoft Project</span><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
         <div class="skill-row reveal"><span class="skill-name">Google Workspace</span><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
         <div class="skill-row reveal"><span class="skill-name">Adobe Creative Suite</span><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
       </div>
@@ -1212,8 +1281,8 @@ footer p {
 
 <!-- EDUCATION -->
 <section class="education" id="education" style="position:relative;">
-  <div class="section-counter" aria-hidden="true">04</div>
-  <div class="s-label">04 — Education</div>
+  <div class="section-counter" aria-hidden="true">05</div>
+  <div class="s-label">05 — Education</div>
   <h2 class="s-title reveal">Academic<br><em>Background</em></h2>
 
   <div class="edu-card reveal" style="margin-bottom:1.5px;">
@@ -1246,8 +1315,8 @@ footer p {
 
 <!-- CONTACT -->
 <section class="contact" id="contact" style="position:relative;">
-  <div class="section-counter" aria-hidden="true">05</div>
-  <div class="s-label">05 — Contact</div>
+  <div class="section-counter" aria-hidden="true">06</div>
+  <div class="s-label">06 — Contact</div>
   <div class="contact-layout">
     <div>
       <h2 class="s-title reveal">Let's build<br><em>something</em></h2>
