@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hameed.pro/sitemap.xml
