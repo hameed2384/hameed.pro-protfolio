@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hameed Ur Rehman | Broadcast and Systems Engineer, Sheffield</title>
+<title>Hameed Ur Rehman | IT, systems and CRM support, Sheffield</title>
 <meta name="description" content="Hameed Ur Rehman is a broadcast and systems engineer in Sheffield. Ex VOI Radio broadcast engineer, BSc Computer Science, Microsoft 365 and Azure, Zoho CRM certified. Download the CV.">
 <meta name="author" content="Hameed Ur Rehman">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Hameed Ur Rehman">
 <meta property="og:url" content="https://hameed.pro/">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Hameed Ur Rehman | Broadcast and Systems Engineer, Sheffield">
+<meta property="og:title" content="Hameed Ur Rehman | IT, systems and CRM support, Sheffield">
 <meta property="og:description" content="Live radio, studio tech, CRM and automation. CV, projects and experience.">
 <meta property="og:image" content="https://hameed.pro/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="profile:first_name" content="Hameed">
 <meta property="profile:last_name" content="Ur Rehman">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hameed Ur Rehman | Broadcast and Systems Engineer, Sheffield">
+<meta name="twitter:title" content="Hameed Ur Rehman | IT, systems and CRM support, Sheffield">
 <meta name="twitter:description" content="Live radio, studio tech, CRM and automation. CV, projects and experience.">
 <meta name="twitter:image" content="https://hameed.pro/share.jpg">
 <script type="application/ld+json">
@@ -105,6 +105,16 @@
   /* phone: the same breathing room above What I do as between the other sections */
   @media (max-width: 639px) { #work { padding-top: calc(var(--sec-pad, 64px) + 120px); padding-bottom: calc(var(--sec-pad, 64px) + 120px); } }
   /* phone: the projects at rest fill their two screens, so the experience heading never peeks in */
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+  .door { position: relative; display: grid; gap: 4px; padding: 16px 44px 16px 18px; border-radius: 14px; text-decoration: none; color: var(--ink); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+  .door:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(10,40,60,.12); }
+  .door:active { transform: translateY(0) scale(.99); }
+  .door--main { background: var(--p-action); color: var(--p-action-ink); }
+  .door__who { font-size: 13.5px; opacity: .8; }
+  .door__what { font-weight: 600; font-size: 17px; }
+  .door__go { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; transition: transform .2s ease; }
+  .door:hover .door__go { transform: translate(3px, -50%); }
+  @media (max-width: 479px) { .doors { grid-template-columns: 1fr; } }
   /* hero: a career-in-numbers panel in place of a picture */
   .cvk { align-self: center; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: 22px; padding: clamp(22px, 3vw, 36px); }
   .cvk__badge { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--p-inv-surface); border: 1px solid rgba(203,228,242,.12); }
@@ -156,9 +166,12 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Open to roles around Sheffield from December 2026</p>
-        <h1 id="hero-h">Broadcast and systems engineer in Sheffield</h1>
-        <p class="hero__lead">I kept VOI Radio's live shows on air, ran its Zoho CRM and set up a media server for hundreds of terabytes of footage. BSc Computer Science.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/Hameed_Ur_Rehman_CV.pdf" download="Hameed_Ur_Rehman_CV.pdf">Download CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#built">See my projects</a></div>
+        <h1 id="hero-h">I keep your systems running and your customers looked after</h1>
+        <p class="hero__lead">IT and systems support, CRM and data, and live broadcast tech, from a Sheffield computer science graduate who kept a radio station on air for 16 months.</p>
+        <div class="doors">
+          <a class="door door--main" href="/Hameed_Ur_Rehman_CV.pdf" download="Hameed_Ur_Rehman_CV.pdf"><span class="door__who">Hiring?</span><span class="door__what">Download my CV</span><span class="door__go" aria-hidden="true">&darr;</span></a>
+          <a class="door" href="/websites/"><span class="door__who">Run a cafe, restaurant or salon?</span><span class="door__what">I'll build your website</span><span class="door__go" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
       <div class="span-6 start-7 cvk" aria-label="Career in numbers">
         <div class="cvk__badge"><span class="cvk__tick" aria-hidden="true">&#10003;</span><div><b>FLA SAF Expert test passed</b><span>BMW Financial Services · December 2026</span></div></div>
