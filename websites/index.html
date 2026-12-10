@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Websites for cafes, restaurants and salons | Hameed Ur Rehman, Sheffield</title>
+<meta name="description" content="Fast websites for local cafes, restaurants and salons, with online ordering or a booking planner. Built before you pay. £249.99, then £10 a month. Sheffield.">
+<meta name="author" content="Hameed Ur Rehman">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hameed Ur Rehman">
+<meta property="og:url" content="https://hameed.pro/websites/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Websites for cafes, restaurants and salons">
+<meta property="og:description" content="Built before you pay. £249.99, then £10 a month. Online ordering and booking available.">
+<meta property="og:image" content="https://hameed.pro/img/websites.jpg">
+<meta property="og:image:width" content="1350">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Three sample websites: a bakery, a curry house menu and a nail salon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hameed.pro/img/websites.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#cbe4f2">
+<link rel="canonical" href="https://hameed.pro/websites/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #cbe4f2; --p-surface: #bcdcee; --p-ink: #0a0a0a; --p-muted: #44606e;
+  --p-accent: #b0298f; --p-accent-ink: #ffffff; --p-action: #b0298f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151616; --p-inv-ink: #cbe4f2; --p-inv-muted: #79878f;
+  --p-inv-accent: #b0298f; --p-inv-accent-ink: #ffffff; --p-inv-action: #b0298f; --p-inv-action-ink: #ffffff;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<style>
+  .close__word { font-size: min(calc((100vw - 2 * var(--gut) - 16px) / 9), 140px); white-space: nowrap; line-height: 1; }
+  @media (max-width: 639px) { .nav .nav__logo { font-size: 15.5px; } }
+  @media (max-width: 359px) { .nav .nav__logo-rest { display: none; } }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; color: var(--muted); font-size: 15px; }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+  .sample { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--surface); border-radius: 18px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  .sample:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(10,30,40,.14); }
+  .sample__img { overflow: hidden; aspect-ratio: 16 / 10; }
+  .sample__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
+  .sample:hover .sample__img img { transform: scale(1.03); }
+  .sample__body { padding: 20px 22px 24px; display: grid; gap: 6px; }
+  .sample__kind { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .sample__body h3 { font-size: 24px; margin: 0; }
+  .sample__body p { color: var(--muted); font-size: 15px; margin: 0; }
+  .sample__go { margin-top: 8px; font-weight: 600; font-size: 15px; }
+  .note { margin-top: 22px; color: var(--muted); font-size: 14.5px; }
+  .price-big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 6px; }
+  .price-big b { font-family: var(--font-display); font-size: clamp(56px, 7vw, 92px); letter-spacing: -0.04em; line-height: 1; font-weight: 500; }
+  .steps { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .steps li { background: var(--surface); border-radius: 18px; padding: 22px; counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 14px; }
+  .steps h3 { font-size: 21px; margin: 0 0 6px; }
+  .steps p { color: var(--muted); font-size: 15px; margin: 0; }
+  @media (max-width: 1023px) { .samples { grid-template-columns: 1fr 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .samples, .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- /websites: Hameed's web design offer for local businesses. Samples are MADE-UP businesses (leads/samples_build.py),
+     live at demos.hameed.pro/sample-*. Prices from leads/pricing.json (set 9 Dec 2026). Real client demos are never listed here. -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#samples">Samples</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Prices</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <a class="nav__logo" href="/">Hameed<span class="nav__logo-rest"> Ur Rehman</span></a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:hello@hameed.pro?subject=Website">Get a free demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Built before you pay a penny</p>
+        <h1 id="hero-h">Websites for cafes, restaurants and salons</h1>
+        <p class="hero__lead">I build your new site first and send you the link. If you like it, it goes live on your own domain. If not, you owe nothing.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#samples">See sample sites<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#prices">See prices</a></div>
+        <div class="facts"><span><b>£249.99</b> one-off</span><span><b>£10</b> a month after</span><span><b>You own</b> the domain</span></div>
+      </div>
+      <div class="hero__media span-6 start-7" style="background:#161718">
+        <img src="/img/websites-tall.jpg" srcset="/img/websites-tall-660.jpg 660w, /img/websites-tall.jpg 1100w" sizes="(max-width: 767px) 92vw, 46vw" width="1100" height="1250" alt="Three sample websites: a bakery home page, a curry house order menu and a nail salon on a phone" style="--ly-pos: 50% 30%" fetchpriority="high">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="samples" aria-labelledby="samples-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="samples-h">Sample sites. <span class="muted">Tap one and try it on your phone.</span></h2>
+      </div>
+      <div class="samples">
+        <a class="sample" href="https://demos.hameed.pro/sample-cafe/" target="_blank" rel="noopener">
+          <div class="sample__img"><img src="/img/samples/sample-cafe-desk-720.jpg" srcset="/img/samples/sample-cafe-desk-720.jpg 720w, /img/samples/sample-cafe-desk.jpg 1200w" sizes="(max-width: 639px) 92vw, 30vw" width="1200" height="750" alt="Kiln &amp; Crumb sample site: a barista tamping coffee under the headline Bread from the oven, coffee from the bar" loading="lazy"></div>
+          <div class="sample__body"><span class="sample__kind">Cafe and bakery</span><h3>Kiln &amp; Crumb</h3><p>Order-ahead menu with a running total, opening hours that say if you're open now, and a map.</p><span class="sample__go">Open the sample &rarr;</span></div>
+        </a>
+        <a class="sample" href="https://demos.hameed.pro/sample-curry/" target="_blank" rel="noopener">
+          <div class="sample__img"><img src="/img/samples/sample-curry-desk-2-720.jpg" srcset="/img/samples/sample-curry-desk-2-720.jpg 720w, /img/samples/sample-curry-desk-2.jpg 1200w" sizes="(max-width: 639px) 92vw, 30vw" width="1200" height="750" alt="Sabzi &amp; Smoke sample menu with prices and plus and minus buttons on each dish" loading="lazy"></div>
+          <div class="sample__body"><span class="sample__kind">Restaurant and takeaway</span><h3>Sabzi &amp; Smoke</h3><p>Customers build an order on the menu and send it to you on WhatsApp. No app, no commission.</p><span class="sample__go">Open the sample &rarr;</span></div>
+        </a>
+        <a class="sample" href="https://demos.hameed.pro/sample-salon/" target="_blank" rel="noopener">
+          <div class="sample__img"><img src="/img/samples/sample-salon-desk-720.jpg" srcset="/img/samples/sample-salon-desk-720.jpg 720w, /img/samples/sample-salon-desk.jpg 1200w" sizes="(max-width: 639px) 92vw, 30vw" width="1200" height="750" alt="Fernhouse Nails sample site: navy nails under the headline Nails that last the fortnight" loading="lazy"></div>
+          <div class="sample__body"><span class="sample__kind">Nail and beauty salon</span><h3>Fernhouse Nails</h3><p>Price list with an appointment planner that adds up the time and total before they book.</p><span class="sample__go">Open the sample &rarr;</span></div>
+        </a>
+      </div>
+      <p class="note">These three are made-up businesses so you can try every button. Yours is built around your own menu, prices, photos and hours.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="prices" aria-labelledby="prices-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="prices-h">One price, no surprises</h2></div>
+        <div class="price-big"><b>£249.99</b><span class="muted">one-off, for the website</span></div>
+        <p class="t-lead">Then £10 a month for hosting, security and small changes whenever you need them. Cancel any time and keep your domain.</p>
+        <p class="note">With a booking or ordering system, the monthly plan is £20, because there's more to look after.</p>
+      </div>
+      <div class="span-6 start-7">
+        <h3>Add-ons</h3>
+        <ul class="rows">
+          <li><span class="rows__name">Online ordering<small>Click-and-collect with payment and a kitchen order screen</small></span><span class="rows__value">£399</span></li>
+          <li><span class="rows__name">Booking system<small>Tables or appointments, with confirmation and reminder emails</small></span><span class="rows__value">£349</span></li>
+          <li><span class="rows__name">Deposits<small>Stops no-shows; paid straight into your own Stripe</small></span><span class="rows__value">£99</span></li>
+          <li><span class="rows__name">Gift vouchers<small>Sell online, redeem in store</small></span><span class="rows__value">£149</span></li>
+          <li><span class="rows__name">Menu editor<small>Change dishes and prices from your phone</small></span><span class="rows__value">£79</span></li>
+          <li><span class="rows__name">Google setup<small>Maps profile, photos and a review link</small></span><span class="rows__value">£49</span></li>
+          <li><span class="rows__name">Domain and email<small>Your own .co.uk and a hello@ address</small></span><span class="rows__value">£49</span></li>
+          <li><span class="rows__name">Extra page<small>Events, private dining, jobs</small></span><span class="rows__value">£39 each</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">How it works</h2></div>
+      <ol class="steps">
+        <li><h3>I build a demo</h3><p>From your menu, prices and hours. You get a private link to try on your phone.</p></li>
+        <li><h3>You tell me what to change</h3><p>Colours, wording, photos. As many rounds as it takes.</p></li>
+        <li><h3>It goes live</h3><p>On your own domain, usually within a week of saying yes.</p></li>
+        <li><h3>I look after it</h3><p>Message me a change and it's done, usually within a day or two.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4"><div class="section-head"><h2 id="faq-h">Questions owners ask</h2></div></div>
+      <div class="span-7 start-6 faq">
+        <details><summary>Who owns the website and the domain?</summary><p>You do. The domain is registered in your name, and if you ever leave I hand over everything.</p></details>
+        <details><summary>Is hosting included?</summary><p>Yes. The £10 a month covers fast hosting, the security certificate (the padlock), backups and small changes.</p></details>
+        <details><summary>Will it show up on Google?</summary><p>Each site is built with the basics Google looks for: proper page titles, your address and hours marked up, fast loading and a phone-friendly layout. Google setup (£49) adds your Maps profile and a review link.</p></details>
+        <details><summary>Can I update it myself?</summary><p>If you'd like to, the menu editor lets you change dishes and prices from your phone. Otherwise just message me and I'll do it.</p></details>
+        <details><summary>How long does it take?</summary><p>The demo comes first, usually within a few days. Once you're happy, it's live within a week.</p></details>
+        <details><summary>What if I don't like the demo?</summary><p>Then you don't pay anything. No contract, no deposit.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Get a free demo</h2><p class="t-lead">Send your business name and I'll build you a demo for free. I'll get back to you quickly.</p></div>
+        <a class="btn btn--primary" href="mailto:hello@hameed.pro?subject=Website">Email hello@hameed.pro<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Hameed Ur Rehman</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="/">Hameed<span class="nav__logo-rest"> Ur Rehman</span></a>
+          <p class="footer__lede">Websites for local businesses, Sheffield.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Websites</h3><ul><li><a href="#samples">Samples</a></li><li><a href="#prices">Prices</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About me</h3><ul><li><a href="/">Home</a></li><li><a href="/Hameed_Ur_Rehman_CV.pdf">CV</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@hameed.pro?subject=Website">hello@hameed.pro</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Hameed Ur Rehman</span>
+        <span>Sample site photos: Wikimedia Commons stand-ins, credited on each sample</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

@@ -105,6 +105,23 @@
   /* phone: the same breathing room above What I do as between the other sections */
   @media (max-width: 639px) { #work { padding-top: calc(var(--sec-pad, 64px) + 120px); padding-bottom: calc(var(--sec-pad, 64px) + 120px); } }
   /* phone: the projects at rest fill their two screens, so the experience heading never peeks in */
+  /* hero: a career-in-numbers panel in place of a picture */
+  .cvk { align-self: center; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: 22px; padding: clamp(22px, 3vw, 36px); }
+  .cvk__badge { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--p-inv-surface); border: 1px solid rgba(203,228,242,.12); }
+  .cvk__badge b { display: block; font-weight: 600; font-size: 16px; }
+  .cvk__badge div span { display: block; color: var(--p-inv-muted); font-size: 14px; }
+  .cvk__tick { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--p-accent); color: #fff; font-size: 16px; }
+  .cvk { min-width: 0; } .cvk__item { min-width: 0; overflow-wrap: anywhere; }
+  .cvk__grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; margin: 10px 0 0; }
+  .cvk__item { padding: 22px 18px 20px 0; border-top: 1px solid rgba(203,228,242,.14); transition: transform .25s ease; }
+  .cvk__item:nth-child(even) { padding-left: 18px; border-left: 1px solid rgba(203,228,242,.14); }
+  .cvk__item:hover { transform: translateY(-2px); }
+  .cvk__item dt { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.05; }
+  .cvk__item dd { margin: 8px 0 0; color: var(--p-inv-muted); font-size: 14.5px; line-height: 1.45; }
+  @media (max-width: 767px) { .cvk { margin-top: 28px; } .cvk__item { padding-top: 16px; padding-bottom: 14px; } .cvk__item dd { font-size: 13.5px; } }
+  @media (max-width: 359px) { .cvk__item dt { font-size: 24px; } .cvk { padding: 18px; } }
+  .web-line { margin-top: 26px; font-size: 15.5px; color: var(--muted); }
+  .web-line a { color: var(--ink); font-weight: 600; }
   @media (max-width: 639px) { main > #built[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); }
     #built[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: none; } }
 </style>
@@ -122,6 +139,7 @@
       <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
       <div class="nav__item"><a class="nav__link" href="#built">Projects</a></div>
       <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="/websites/">Websites</a></div>
     </nav>
     <a class="nav__logo" href="#top">Hameed<span class="nav__logo-rest"> Ur Rehman</span></a>
     <div class="nav__actions">
@@ -142,12 +160,16 @@
         <p class="hero__lead">I kept VOI Radio's live shows on air, ran its Zoho CRM and set up a media server for hundreds of terabytes of footage. BSc Computer Science.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/Hameed_Ur_Rehman_CV.pdf" download="Hameed_Ur_Rehman_CV.pdf">Download CV<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#built">See my projects</a></div>
       </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/hero-studio.jpg" srcset="img/hero-studio-720.jpg 720w, img/hero-studio.jpg 1256w" sizes="(max-width: 767px) 92vw, 46vw" width="1256" height="1432" alt="Two vertical videos from my automated studio: an animated argument between two characters, and a history short about Atari burying its games" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="client" data-subject="video frames rendered by Hameed's own pipeline">
-        <div class="ly-float">
-          <div class="ly-float__row"><span>December 2026</span><span>Passed</span></div>
-          <div class="ly-float__title">FLA SAF Expert test, BMW Financial Services</div>
-        </div>
+      <div class="span-6 start-7 cvk" aria-label="Career in numbers">
+        <div class="cvk__badge"><span class="cvk__tick" aria-hidden="true">&#10003;</span><div><b>FLA SAF Expert test passed</b><span>BMW Financial Services · December 2026</span></div></div>
+        <dl class="cvk__grid">
+          <div class="cvk__item"><dt>16 months</dt><dd>Broadcast engineer at VOI Radio, keeping live shows on air</dd></div>
+          <div class="cvk__item"><dt>100s of TB</dt><dd>Footage on the media server I set up and ran</dd></div>
+          <div class="cvk__item"><dt>30 to 40</dt><dd>Exam malpractice cases closed a day at Pearson</dd></div>
+          <div class="cvk__item"><dt>£10,000</dt><dd>Sales in year one at Nexlink Media, which I co-founded</dd></div>
+          <div class="cvk__item"><dt>NEC &amp; ExCeL</dt><dd>Live events I worked on for VOI Radio</dd></div>
+          <div class="cvk__item"><dt>BSc (Hons)</dt><dd>Computer Science, University of Portsmouth</dd></div>
+        </dl>
       </div>
     </div></div>
   </section>
@@ -164,6 +186,7 @@
           <li><span class="rows__name">CRM and data<small>Zoho CRM built from scratch, guest data kept to GDPR</small></span><span class="rows__value">Certified</span></li>
           <li><span class="rows__name">Automation and web<small>Python scripts, React apps and video that renders itself</small></span><span class="rows__value">Live apps</span></li>
         </ul>
+        <p class="web-line">I also build websites for local businesses. <a href="/websites/">See prices and samples &rarr;</a></p>
       </div>
       <div class="span-6 start-7">
         <div class="ic-grid ic-grid--mosaic ic-grid--cols-3">
@@ -200,9 +223,9 @@
             <figure class="mo-pc__visual"><img src="img/indifferent.jpg" srcset="img/indifferent-720.jpg 720w, img/indifferent.jpg 1350w" sizes="(max-width: 767px) 92vw, 46vw" alt="Indifferent: today's motion with agree and disagree buttons, and a sidebar of debate rooms" width="1350" height="900" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>My video pipeline edits its own shorts</h3>
-            <p>A script goes in; AI voice, animated scenes, mastering to −14 LUFS and scheduled posting to YouTube come out.</p>
-            <figure class="mo-pc__visual"><img src="img/video-studio.jpg" srcset="img/video-studio-720.jpg 720w, img/video-studio.jpg 1800w" sizes="(max-width: 767px) 92vw, 46vw" alt="Three vertical shorts made by the pipeline: an Atari history card, an animated argument and a Paris 1925 title" width="1800" height="1200" loading="lazy"></figure>
+            <h3>Websites for local businesses</h3>
+            <p>Cafes, restaurants and salons get a fast site with online ordering or a booking planner, built before they pay. <a href="/websites/">See the samples</a>.</p>
+            <figure class="mo-pc__visual"><img src="img/websites.jpg" srcset="img/websites-720.jpg 720w, img/websites.jpg 1350w" sizes="(max-width: 767px) 92vw, 46vw" alt="Three sample websites: a bakery home page, a curry house order menu and a nail salon on a phone" width="1350" height="900" loading="lazy"></figure>
           </li>
         </ol>
       </div>
@@ -254,7 +277,7 @@
           <p class="footer__lede">Broadcast and systems engineer, Sheffield.</p>
         </div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">What I do</a></li><li><a href="#experience">Experience</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="https://ricochet-studio.vercel.app" target="_blank" rel="noopener">Ricochet Studio</a></li><li><a href="https://be.indifferentapp.com" target="_blank" rel="noopener">Indifferent</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="https://ricochet-studio.vercel.app" target="_blank" rel="noopener">Ricochet Studio</a></li><li><a href="https://be.indifferentapp.com" target="_blank" rel="noopener">Indifferent</a></li><li><a href="/websites/">Websites</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/hameed2384" target="_blank" rel="noopener">GitHub</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:rehman2384@gmail.com">Email Hameed</a></li></ul></div>
       </div>
