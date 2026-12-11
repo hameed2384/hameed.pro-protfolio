@@ -25,35 +25,91 @@
 <meta name="twitter:image" content="https://hameed.pro/share.jpg">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://hameed.pro/#person",
+   "name": "Hameed Ur Rehman",
+   "url": "https://hameed.pro/",
+   "image": "https://hameed.pro/share.jpg",
+   "jobTitle": "Web developer and systems engineer",
+   "description": "Builds websites, online ordering and booking systems for local businesses in Sheffield. Computer science graduate; former VOI Radio broadcast engineer.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sheffield",
+    "addressCountry": "GB"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Portsmouth"
+   },
+   "hasCredential": [
     {
-      "@type": "Person",
-      "@id": "https://hameed.pro/#person",
-      "name": "Hameed Ur Rehman",
-      "url": "https://hameed.pro/",
-      "image": "https://hameed.pro/share.jpg",
-      "jobTitle": "Broadcast and Systems Engineer",
-      "description": "Broadcast and systems engineer in Sheffield: live radio, IT and systems support, CRM and automation.",
-      "address": { "@type": "PostalAddress", "addressLocality": "Sheffield", "addressCountry": "GB" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Portsmouth" },
-      "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "name": "BSc (Hons) Computer Science", "credentialCategory": "degree" },
-        { "@type": "EducationalOccupationalCredential", "name": "Specialist Automotive Finance Expert", "recognizedBy": { "@type": "Organization", "name": "Finance and Leasing Association" } },
-        { "@type": "EducationalOccupationalCredential", "name": "Zoho CRM and Campaigns certification" }
-      ],
-      "knowsAbout": ["Broadcast engineering", "Radio", "IT support", "Microsoft 365", "Microsoft Azure", "Microsoft Excel", "Microsoft Project", "Zoho CRM", "Python", "React", "FFmpeg", "Automation"],
-      "sameAs": ["https://github.com/hameed2384"]
+     "@type": "EducationalOccupationalCredential",
+     "name": "BSc (Hons) Computer Science",
+     "credentialCategory": "degree"
     },
     {
-      "@type": "WebSite",
-      "@id": "https://hameed.pro/#website",
-      "url": "https://hameed.pro/",
-      "name": "Hameed Ur Rehman",
-      "inLanguage": "en-GB",
-      "about": { "@id": "https://hameed.pro/#person" }
+     "@type": "EducationalOccupationalCredential",
+     "name": "Zoho CRM and Campaigns certification"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Specialist Automotive Finance Expert",
+     "recognizedBy": {
+      "@type": "Organization",
+      "name": "Finance and Leasing Association"
+     }
     }
-  ]
+   ],
+   "knowsAbout": [
+    "Web design",
+    "Booking systems",
+    "Online ordering",
+    "Zoho CRM",
+    "Automation",
+    "Python",
+    "React",
+    "IT support",
+    "Microsoft 365",
+    "Broadcast engineering"
+   ],
+   "sameAs": [
+    "https://github.com/hameed2384"
+   ]
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://hameed.pro/#service",
+   "name": "Hameed Ur Rehman: websites and systems",
+   "url": "https://hameed.pro/websites/",
+   "founder": {
+    "@id": "https://hameed.pro/#person"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Sheffield"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sheffield",
+    "addressCountry": "GB"
+   },
+   "email": "hello@hameed.pro",
+   "priceRange": "£249.99+"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://hameed.pro/#website",
+   "url": "https://hameed.pro/",
+   "name": "Hameed Ur Rehman",
+   "inLanguage": "en-GB",
+   "about": {
+    "@id": "https://hameed.pro/#service"
+   }
+  }
+ ]
 }
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -110,7 +166,8 @@
   .door:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(10,40,60,.12); }
   .door:active { transform: translateY(0) scale(.99); }
   .door--main { background: var(--p-action); color: var(--p-action-ink); }
-  .door__who { font-size: 13.5px; opacity: .8; }
+  .door__who { font-size: 13.5px; opacity: .85; }
+  .door--main .door__who { opacity: 1; }
   .door__what { font-weight: 600; font-size: 17px; }
   .door__go { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; transition: transform .2s ease; }
   .door:hover .door__go { transform: translate(3px, -50%); }
@@ -174,7 +231,7 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7" style="background:#161718">
-        <img src="img/websites-tall.jpg" srcset="img/websites-tall-660.jpg 660w, img/websites-tall.jpg 1100w" sizes="(max-width: 767px) 92vw, 46vw" width="1100" height="1250" alt="Three websites I built: a bakery in magazine style, a dark curry house menu and a soft pink nail salon on a phone" style="--ly-pos: 50% 30%" fetchpriority="high">
+        <img src="img/websites-tall-1100.webp" srcset="img/websites-tall-660.webp 660w, img/websites-tall-1100.webp 1100w" sizes="(max-width: 767px) 92vw, 46vw" width="1100" height="1250" alt="Three websites I built: a bakery in magazine style, a dark curry house menu and a soft pink nail salon on a phone" style="--ly-pos: 50% 30%" fetchpriority="high">
       </div>
     </div></div>
   </section>
@@ -221,7 +278,7 @@
           <li class="mo-pc__step">
             <h3>Websites for local businesses</h3>
             <p>Cafes, restaurants and salons get a fast site with online ordering or a booking planner, each in its own style, built before they pay. <a href="/websites/">See the samples</a>.</p>
-            <figure class="mo-pc__visual"><img src="img/websites.jpg" srcset="img/websites-720.jpg 720w, img/websites.jpg 1350w" sizes="(max-width: 767px) 92vw, 46vw" alt="Three sample websites in different styles: a bakery, a curry house and a nail salon on a phone" width="1350" height="900" loading="lazy"></figure>
+            <figure class="mo-pc__visual"><img src="img/websites-1350.webp" srcset="img/websites-720.webp 720w, img/websites-1350.webp 1350w" sizes="(max-width: 767px) 92vw, 46vw" alt="Three sample websites in different styles: a bakery, a curry house and a nail salon on a phone" width="1350" height="900" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Ricochet Studio bounces a ball to any song</h3>
