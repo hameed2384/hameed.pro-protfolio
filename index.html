@@ -192,6 +192,7 @@
   @media (max-width: 639px) { main > #built[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); }
     #built[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: none; } }
 </style>
+<link rel="stylesheet" href="/assets/contact/contact.css">
 </head>
 <body>
 <!-- type: service (a person who is hired; site-kind other)
@@ -353,6 +354,20 @@
         <div><h2 id="close-h">Get a free demo</h2><p class="t-lead">Send me your business name and I'll build your new site for free. Hiring instead? <a href="/Hameed_Ur_Rehman_CV.pdf" download="Hameed_Ur_Rehman_CV.pdf" style="color:inherit">Download my CV</a>.</p></div>
         <a class="btn btn--primary" href="/quote/">Get a quote<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
+      <form class="cform" id="contact-form" data-from="home" novalidate>
+        <h3>Send me a message</h3>
+        <p class="cf-sub">Tell me about your business. I'll reply within one working day.</p>
+        <div class="cf-grid">
+          <div class="cf-f"><label for="cf-name-home">Your name</label><input id="cf-name-home" name="Name" autocomplete="name" required></div>
+          <div class="cf-f"><label for="cf-biz-home">Business name</label><input id="cf-biz-home" name="Business" autocomplete="organization" required></div>
+          <div class="cf-f"><label for="cf-phone-home">Phone <small>(or email)</small></label><input id="cf-phone-home" name="Phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="cf-f"><label for="cf-email-home">Email</label><input id="cf-email-home" name="Email" type="email" autocomplete="email"></div>
+          <div class="cf-f full"><label for="cf-msg-home">Message <small>(optional)</small></label><textarea id="cf-msg-home" name="Message" placeholder="For example: a website for our cafe with the menu and opening hours."></textarea></div>
+        </div>
+        <label class="cf-hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+        <div class="cf-send"><button type="submit">Send message</button><p>Or <a href="/quote/" style="color:#fff">build a detailed quote</a>.</p></div>
+        <p class="cf-err" role="alert" hidden></p>
+      </form>
       <p class="close__word" aria-hidden="true">Hameed Ur Rehman</p>
     </div>
     <div class="closing__links">
@@ -377,5 +392,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="/assets/contact/contact.js"></script>
 </body>
 </html>

@@ -318,6 +318,7 @@ footer a:hover{text-decoration:underline}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/contact/contact.css">
 </head>
 <body>
 <!-- /websites v3 (13 Dec 2026), phone-first. Samples are MADE-UP businesses at demos.hameed.pro/sample-*. Real client demos are never listed here. Old page: portfolio/site.websites.bak-before-v3.html -->
@@ -492,6 +493,20 @@ footer a:hover{text-decoration:underline}
       <h2 id="c-h" class="rv">Let me build <em>yours</em> first.</h2>
       <p class="rv">Send me your business name. You'll get a link to your new site, and you decide from there.</p>
       <div class="btns rv"><a class="btn btn--p" href="/quote/">Get a free quote<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--s" href="mailto:hello@hameed.pro?subject=Website">hello@hameed.pro</a></div>
+      <form class="cform" id="contact-form" data-from="websites" novalidate>
+        <h3>Send me a message</h3>
+        <p class="cf-sub">Tell me about your business. I'll reply within one working day.</p>
+        <div class="cf-grid">
+          <div class="cf-f"><label for="cf-name-websites">Your name</label><input id="cf-name-websites" name="Name" autocomplete="name" required></div>
+          <div class="cf-f"><label for="cf-biz-websites">Business name</label><input id="cf-biz-websites" name="Business" autocomplete="organization" required></div>
+          <div class="cf-f"><label for="cf-phone-websites">Phone <small>(or email)</small></label><input id="cf-phone-websites" name="Phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="cf-f"><label for="cf-email-websites">Email</label><input id="cf-email-websites" name="Email" type="email" autocomplete="email"></div>
+          <div class="cf-f full"><label for="cf-msg-websites">Message <small>(optional)</small></label><textarea id="cf-msg-websites" name="Message" placeholder="For example: a website for our cafe with the menu and opening hours."></textarea></div>
+        </div>
+        <label class="cf-hp" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+        <div class="cf-send"><button type="submit">Send message</button><p>Or <a href="/quote/" style="color:#fff">build a detailed quote</a>.</p></div>
+        <p class="cf-err" role="alert" hidden></p>
+      </form>
     </div>
   </section>
 </main>
@@ -589,5 +604,6 @@ footer a:hover{text-decoration:underline}
   calc();
 })();
 </script>
+<script type="module" src="/assets/contact/contact.js"></script>
 </body>
 </html>

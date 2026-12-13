@@ -105,7 +105,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 /* a phone: the header 56, the sections padded 96 / 48, the hero's words 40 under the header and its
    content ending 24 above the fold, 24 at both sides, 12 between columns */
 @media (max-width: 639px) {
-  :root { --nav: 56px; --padt: 96px; --padb: 48px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 12px; --head-gap: 32px; }
+  :root { --nav: 56px; --padt: 72px; --padb: 40px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 12px; --head-gap: 32px; }
 }
 @media (min-width: 640px) {
   :root { --gut: 48px; --section: 48px; --section-band: 72px; --card-pad: 24px; }
@@ -1328,3 +1328,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .stack-4 > * + * { margin-top: var(--s-4); }
 .stack-5 > * + * { margin-top: var(--s-5); }
 .stack-6 > * + * { margin-top: var(--s-6); }
+
+/* 13 Dec 2026, sir: "unusual gaps". Sections are as tall as their content, not forced to one or two screens
+   (a short section left a screen of empty ground, worst on phones). The hero and a live pinned moment keep theirs. */
+main > :is(section, .section):not(.hero, .section--hero, .is-live), footer.closing { height: auto !important; min-height: 0 !important; }
+main > :is(section, .section):not(.hero, .section--hero, .is-live) > :is(.wrap, .container), footer.closing > .wrap { height: auto !important; }
+main > :is(section, .section).g2:not(.is-live) > :is(.wrap, .container), footer.closing.g2 > .wrap,
+main > :is(section, .section).g2m:not(.is-live) > :is(.wrap, .container), footer.closing.g2m > .wrap { grid-template-rows: auto !important; row-gap: var(--s-8, 64px) !important; }
+main > :is(section, .section):not(.hero, .section--hero, .is-live) > .wrap > .fill { flex: none; }
