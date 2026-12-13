@@ -332,7 +332,8 @@ function render() {
   const w = p.reduce((s, x) => s + x.w, 0);
   const pct = Math.min(100, 8 + w * 4.5);
   document.getElementById("meter").style.width = pct + "%";
-  document.getElementById("sizeTxt").textContent = w <= 6 ? "Simple site" : w <= 14 ? "Full website" : "Website plus systems";
+  const sys = p.some(x => x.w >= 5);
+  document.getElementById("sizeTxt").textContent = sys || w > 14 ? "Website plus systems" : w <= 6 ? "Simple site" : "Full website";
   const n = p.filter(x => !["Business type", "Website now", "When", "Budget", "Delivery apps"].includes(x.group)).length;
   document.getElementById("mbarTxt").textContent = n + (n === 1 ? " item picked" : " items picked");
 }
