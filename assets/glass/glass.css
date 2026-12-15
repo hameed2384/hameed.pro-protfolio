@@ -105,3 +105,18 @@ footer.closing, body > footer { margin-bottom: 10px; }
   main > section.hero { height: auto !important; min-height: 0 !important; padding-bottom: 8px; }
   main > section.hero .hero__media { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 5; margin-top: 24px; }
 }
+
+/* 15 Dec: even spacing. One rhythm for every section; headings sit clear of their cards; rows breathe at the card edge */
+main > section:not(.hero):not(.section--hero) { padding-top: var(--padt, 72px) !important; padding-bottom: var(--padb, 40px) !important; }
+#work .rows, #experience .rows { padding: 10px 24px; }
+#work .rows li:first-child, #experience .rows li:first-child { padding-top: 18px; }
+#experience h3, #work .section-head, #experience .section-head { margin-bottom: 20px; }
+#experience h3 { margin-top: 40px; }
+@media (min-width: 640px) { .rows__value { white-space: nowrap; } }
+@media (max-width: 639px) {
+  main > section:not(.hero):not(.section--hero) { padding-top: 56px !important; padding-bottom: 32px !important; }
+  main > section.ground-inverse, main > section.dark { margin-block: 24px !important; padding-top: 48px !important; padding-bottom: 40px !important; }
+  #work .rows, #experience .rows { padding: 6px 18px; }
+  .rows > li { gap: 4px 14px; }
+  .rows__value { white-space: normal; text-align: right; max-width: 9.5em; }
+}
