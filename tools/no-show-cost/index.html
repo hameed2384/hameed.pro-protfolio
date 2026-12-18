@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-GB" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No-Show Cost Calculator for Restaurants and Salons (UK)</title>
+<meta name="description" content="Free no-show calculator. Work out what empty tables and missed appointments cost you a year, and what deposits and reminders could win back.">
+<meta property="og:title" content="What are no-shows costing you?">
+<meta property="og:description" content="Free no-show calculator. Work out what empty tables and missed appointments cost you a year, and what deposits and reminders could win back.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hameed.pro/tools/no-show-cost/">
+<meta property="og:image" content="https://hameed.pro/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#cbe4f2">
+<link rel="canonical" href="https://hameed.pro/tools/no-show-cost/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #cbe4f2; --p-surface: #bcdcee; --p-ink: #0a0a0a; --p-muted: #44606e;
+  --p-accent: #b0298f; --p-accent-ink: #ffffff; --p-action: #b0298f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151616; --p-inv-ink: #cbe4f2; --p-inv-muted: #79878f;
+  --p-inv-accent: #b0298f; --p-inv-accent-ink: #ffffff; --p-inv-action: #b0298f; --p-inv-action-ink: #ffffff;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.025em; --display-tracking-xl: -0.035em;
+}
+@media (max-width: 639px) { .nav .nav__logo { font-size: 15.5px; } }
+@media (max-width: 359px) { .nav .nav__logo-rest { display: none; } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="/assets/tools/tools.css">
+<link rel="stylesheet" href="/assets/glass/glass.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "No-show cost calculator", "url": "https://hameed.pro/tools/no-show-cost/", "description": "Free no-show calculator. Work out what empty tables and missed appointments cost you a year, and what deposits and reminders could win back.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Hameed Ur Rehman", "url": "https://hameed.pro/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out the cost of a no-show?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the people in the booking by their average spend, or use the appointment price for salons and clinics. Then take away any slots you manage to refill with walk-ins. This calculator does it for a whole year."}}, {"@type": "Question", "name": "Do deposits reduce no-shows?", "acceptedAnswer": {"@type": "Answer", "text": "They usually help, because people are less likely to skip a booking they've already paid towards. How much depends on your customers and how big the deposit is, so this calculator lets you set your own guess."}}, {"@type": "Question", "name": "Can a website take booking deposits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A booking page can take a deposit or a card hold when someone books, and send reminders automatically. I build these into websites for restaurants, salons and clinics."}}, {"@type": "Question", "name": "Does this calculator save my numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is worked out in your browser. Nothing is stored or sent anywhere."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hameed.pro/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://hameed.pro/tools/"}, {"@type": "ListItem", "position": 3, "name": "No-show cost calculator", "item": "https://hameed.pro/tools/no-show-cost/"}]}]}</script>
+</head>
+<body>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/websites/#samples">Samples</a></div>
+      <div class="nav__item"><a class="nav__link" href="/tools/">Free tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="/quote/">Get a quote</a></div>
+    </nav>
+    <a class="nav__logo" href="/">Hameed<span class="nav__logo-rest"> Ur Rehman</span></a>
+    <div class="nav__actions">
+      <a class="btn btn--secondary" href="/websites/">See websites</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="t-hero" data-enter>
+    <div class="wrap">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Free calculator</p>
+      <h1>No-show cost calculator</h1>
+      <p>Empty tables and missed appointments add up fast. Work out what no-shows cost your restaurant, salon or clinic in a year, and what deposits and reminders could win back.</p>
+    </div>
+  </section>
+  <section class="t-main" aria-label="Calculator">
+    <div class="wrap t-grid">
+      <div class="t-card">
+        <h2>Your numbers</h2>
+        <p>Move the sliders. Nothing is saved or sent anywhere.</p>
+        <div class="t-row"><span class="t-lab">What kind of business?</span>
+          <div class="seg" id="nKind">
+            <button type="button" aria-pressed="true" data-k="table">Restaurant</button>
+            <button type="button" aria-pressed="false" data-k="appt">Salon or clinic</button>
+          </div>
+        </div>
+        <div class="t-row"><label for="nCount"><span id="lCount">No-show bookings a week</span> <output id="oCount">6</output></label><input type="range" id="nCount" min="1" max="60" step="1" value="6"></div>
+        <div class="t-row" id="rowParty"><label for="nParty">Average people per booking <output id="oParty">3</output></label><input type="range" id="nParty" min="1" max="12" step="1" value="3"></div>
+        <div class="t-row"><label for="nSpend"><span id="lSpend">Average spend per person</span> <output id="oSpend">&pound;28</output></label><input type="range" id="nSpend" min="5" max="200" step="1" value="28"></div>
+        <div class="t-row"><label for="nRefill">How many of those slots you manage to refill <output id="oRefill">20%</output></label><input type="range" id="nRefill" min="0" max="90" step="5" value="20"></div>
+        <div class="t-row"><label for="nStop">If deposits and reminders stopped this share <output id="oStop">50%</output></label><input type="range" id="nStop" min="0" max="100" step="5" value="50"></div>
+        <p class="t-note">Pick your own guess for the last slider. How much deposits and reminders help depends on your customers and your policy.</p>
+      </div>
+      <aside class="t-result" aria-live="polite">
+        <small>What no-shows cost you in a year</small>
+        <span class="big" id="nOut">&pound;0</span>
+        <p id="nNote"></p>
+        <div class="split">
+          <div><span>Per month</span><b id="nMonth"></b></div>
+          <div><span>Each no-show</span><b id="nEach"></b></div>
+          <div><span>Won back a year</span><b id="nWin"></b></div>
+        </div>
+        <a class="btn btn--primary" href="/quote/">Get bookings with deposits</a>
+      </aside>
+    </div>
+  </section>
+  <section class="t-prose" aria-labelledby="how-h">
+    <div class="wrap"><div>
+      <h2 id="how-h">Why no-shows hurt more than they look</h2>
+      <p>A table for four that never turns up isn't one lost order. It's the food you prepped, the staff you rota'd and often a walk-in you turned away because the table was booked. For salons and clinics it's an hour of someone's time that can't be sold twice.</p>
+      <h3>What actually reduces no-shows</h3>
+      <ul>
+        <li><b>Reminders.</b> A text or email the day before gives people an easy way to cancel instead of just not coming.</li>
+        <li><b>Deposits or card holds.</b> A small deposit at booking makes the booking feel real. You keep it if they don't show.</li>
+        <li><b>Easy cancelling.</b> A one-tap cancel link frees the slot early enough to fill it.</li>
+      </ul>
+      <h3>How this calculator works</h3>
+      <ul>
+        <li>Each no-show = people per booking x spend per person (for appointments, the price of the appointment).</li>
+        <li>Yearly cost = no-shows a week x 52 x each no-show x the share you don't refill.</li>
+        <li>Won back = the yearly cost x the share deposits and reminders would stop.</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="t-faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>How do I work out the cost of a no-show?</summary><p>Multiply the people in the booking by their average spend, or use the appointment price for salons and clinics. Then take away any slots you manage to refill with walk-ins. This calculator does it for a whole year.</p></details>
+      <details><summary>Do deposits reduce no-shows?</summary><p>They usually help, because people are less likely to skip a booking they've already paid towards. How much depends on your customers and how big the deposit is, so this calculator lets you set your own guess.</p></details>
+      <details><summary>Can a website take booking deposits?</summary><p>Yes. A booking page can take a deposit or a card hold when someone books, and send reminders automatically. I build these into websites for restaurants, salons and clinics.</p></details>
+      <details><summary>Does this calculator save my numbers?</summary><p>No. Everything is worked out in your browser. Nothing is stored or sent anywhere.</p></details>
+    </div>
+  </section>
+
+  <section class="t-more" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">More free tools</h2>
+      <div class="t-links">
+        <a class="t-link" href="/tools/delivery-app-fees/"><i>Restaurants and takeaways</i><b>Delivery app fees calculator</b><span>See what Just Eat, Uber Eats and Deliveroo take from you each year.</span></a>
+        <a class="t-link" href="/tools/website-check/"><i>Any small business</i><b>Free website check</b><span>Speed, mobile and Google basics for your site, scored in under a minute.</span></a>
+        <a class="t-link" href="/quote/"><i>Free, no obligation</i><b>Website quote builder</b><span>Tick what you need and get a written price, usually the same day.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="closing ground-inverse">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="/">Hameed<span class="nav__logo-rest"> Ur Rehman</span></a>
+          <p class="footer__lede">Websites for local businesses, Sheffield.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Websites</h3><ul><li><a href="/websites/#samples">Samples</a></li><li><a href="/websites/#prices">Prices</a></li><li><a href="/quote/">Get a quote</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Free tools</h3><ul><li><a href="/tools/delivery-app-fees/">Delivery app fees calculator</a></li><li><a href="/tools/no-show-cost/">No-show cost calculator</a></li><li><a href="/tools/website-check/">Free website check</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@hameed.pro?subject=Website">hello@hameed.pro</a></li><li><a href="/">About me</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Hameed Ur Rehman</span><span>Free to use. Nothing you type here is stored.</span></div>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const c = $("#nCount"), p = $("#nParty"), s = $("#nSpend"), f = $("#nRefill"), st = $("#nStop"), seg = $("#nKind");
+  const gbp = n => "\u00a3" + Math.round(n).toLocaleString("en-GB");
+  let kind = "table", shown = 0, anim = 0;
+  const fill = el => el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+  function calc() {
+    [c, p, s, f, st].forEach(fill);
+    const table = kind === "table", party = table ? +p.value : 1;
+    $("#rowParty").hidden = !table;
+    $("#lCount").textContent = table ? "No-show bookings a week" : "Missed appointments a week";
+    $("#lSpend").textContent = table ? "Average spend per person" : "Average appointment price";
+    $("#oCount").textContent = c.value; $("#oParty").textContent = p.value; $("#oSpend").textContent = "\u00a3" + s.value;
+    $("#oRefill").textContent = f.value + "%"; $("#oStop").textContent = st.value + "%";
+    const each = party * s.value, yr = c.value * 52 * each * (1 - f.value / 100), win = yr * st.value / 100;
+    $("#nMonth").textContent = gbp(yr / 12); $("#nEach").textContent = gbp(each); $("#nWin").textContent = gbp(win);
+    $("#nNote").textContent = table ? "That's " + Math.round(c.value * 52 * party).toLocaleString("en-GB") + " empty seats a year." : "That's " + Math.round(c.value * 52).toLocaleString("en-GB") + " empty slots a year.";
+    cancelAnimationFrame(anim); const from = shown, t0 = performance.now(), out = $("#nOut");
+    const tick = t => { const k = reduce ? 1 : Math.min(1, (t - t0) / 380); shown = from + (yr - from) * (1 - Math.pow(1 - k, 3)); out.textContent = gbp(shown); if (k < 1) anim = requestAnimationFrame(tick); };
+    anim = requestAnimationFrame(tick);
+  }
+  [c, p, s, f, st].forEach(el => el.addEventListener("input", calc));
+  seg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kind = b.dataset.k; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (kind === "appt" && +s.value < 30) s.value = 45; if (kind === "table" && +s.value > 80) s.value = 28; calc(); });
+  calc();
+})();
+</script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script src="/assets/glass/glass.js" defer></script>
+</body>
+</html>
