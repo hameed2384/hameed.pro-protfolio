@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Websites for Sheffield cafes, restaurants and salons | Hameed</title>
+<title>Websites for Sheffield cafes, restaurants and salons | Hameed Web Design</title>
 <meta name="description" content="Fast, beautiful websites for local cafes, restaurants and salons. I build yours first, you only pay if you love it. From £50.">
 <meta name="theme-color" content="#cbe4f2">
 <link rel="canonical" href="https://hameed.pro/websites/">
@@ -148,6 +148,7 @@ h2{font-size:clamp(38px,6vw,76px)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .logo{font:600 22px var(--display);letter-spacing:-.03em;text-decoration:none}
 .logo i{font-style:normal;color:var(--acc)}
+@media (max-width:420px){.logo span{display:none}}
 .nav ul{display:flex;gap:26px;list-style:none;margin-left:auto}
 .nav ul a{text-decoration:none;font-weight:500;font-size:15.5px;position:relative}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
@@ -326,7 +327,7 @@ footer a:hover{text-decoration:underline}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="/">Hameed<i>.</i></a>
+    <a class="logo" href="/" style="white-space:nowrap">Hameed<span style="font-weight:400"> Web Design</span><i>.</i></a>
     <ul>
       <li><a href="#before">Before and after</a></li>
       <li><a href="#samples">Samples</a></li>
