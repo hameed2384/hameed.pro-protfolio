@@ -7,22 +7,26 @@ document.querySelectorAll("form.cform").forEach(form => {
     if (form.querySelector('[name="_honey"]').value) return;
     const d = {};
     form.querySelectorAll("input[name]:not([name=_honey]), select[name], textarea[name]").forEach(el => { if (el.value.trim()) d[el.name] = el.value.trim(); });
-    if (!d.Name || !d.Business) { err.textContent = "Please add your name and business name."; err.hidden = false; return; }
-    if (!d.Phone && !d.Email) { err.textContent = "Please add a phone number or an email so I can reply."; err.hidden = false; return; }
+    const btn = form.querySelector("button"), mx = window.Morph ? Morph(btn) : null;
+    if (!d.Name || !d.Business) { err.textContent = "Please add your name and business name."; err.hidden = false; mx && mx.fail(); return; }
+    if (!d.Phone && !d.Email) { err.textContent = "Please add a phone number or an email so I can reply."; err.hidden = false; mx && mx.fail(); return; }
     const subject = "Quick quote: " + d.Business;
     const data = { "Quote type": "Quick", "Sent from": form.dataset.from || location.pathname, ...d };
-    const btn = form.querySelector("button"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending...";
+    const label = btn.textContent;
+    if (mx) mx.busy(); else { btn.disabled = true; btn.textContent = "Sending..."; }
     try {
       const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ _subject: subject, _template: "table", ...data }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== "true") throw new Error("failed");
+      if (mx) await mx.ok();
       const name = (d.Name || "").replace(/[<>&"]/g, "");
       form.innerHTML = `<div class="cf-done"><h3>Thank you, ${name}.</h3><p class="cf-sub">I've got your message and I'll reply within one working day, usually sooner.</p></div>`;
     } catch {
       const body = Object.entries(data).map(([k, v]) => k + ": " + v).join("\n");
       err.innerHTML = 'That didn\'t send. You can <a href="mailto:hello@hameed.pro?subject=' + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body) + '">email it to me instead</a>, everything is filled in.';
-      err.hidden = false; btn.disabled = false; btn.textContent = label;
+      err.hidden = false;
+      if (mx) await mx.fail(); else { btn.disabled = false; btn.textContent = label; }
     }
   });
 });

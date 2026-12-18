@@ -345,19 +345,24 @@ async function send(form, data, subject) {
   const err = form.querySelector(".err");
   err.hidden = true;
   if (form.querySelector('[name="_honey"]').value) return true;
-  if (!data.Name || !data.Business) { err.textContent = "Please add your name and business name."; err.hidden = false; return false; }
-  if (!data.Phone && !data.Email) { err.textContent = "Please add a phone number or an email so I can send your quote."; err.hidden = false; return false; }
-  const btn = form.querySelector('[type="submit"]'); btn.disabled = true; const label = btn.innerHTML; btn.textContent = "Sending...";
+  const btn = form.querySelector('[type="submit"]'), mx = window.Morph ? Morph(btn) : null;
+  if (!data.Name || !data.Business) { err.textContent = "Please add your name and business name."; err.hidden = false; mx && mx.fail(); return false; }
+  if (!data.Phone && !data.Email) { err.textContent = "Please add a phone number or an email so I can send your quote."; err.hidden = false; mx && mx.fail(); return false; }
+  const label = btn.innerHTML;
+  if (mx) mx.busy(); else { btn.disabled = true; btn.textContent = "Sending..."; }
   try {
     const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ _subject: subject, _template: "table", ...data }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "failed");
+    if (mx) await mx.ok();
     return true;
   } catch (e) {
     const body = Object.entries(data).map(([k, v]) => k + ": " + v).join("\n");
     err.innerHTML = 'That didn\'t send. You can <a href="mailto:hello@hameed.pro?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">email it to me instead</a>, everything is already filled in.';
-    err.hidden = false; btn.disabled = false; btn.innerHTML = label; return false;
+    err.hidden = false;
+    if (mx) await mx.fail(); else { btn.disabled = false; btn.innerHTML = label; }
+    return false;
   }
 }
 function fields(form) {
@@ -385,5 +390,6 @@ bf.addEventListener("submit", async e => {
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
 <script src="/assets/glass/glass.js" defer></script>
+<script src="/assets/ui/morph.js" defer></script>
 </body>
 </html>
