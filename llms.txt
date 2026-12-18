@@ -1,0 +1,14 @@
+# Hameed Web Design
+
+> Hameed Web Design is a web design studio in Sheffield, UK, run by Hameed Ur Rehman. Its official website is https://hameed.pro.
+
+Hameed Web Design builds websites, online ordering and table or appointment booking for local businesses: cafes, restaurants, takeaways and salons. It serves Sheffield, Rotherham, Leeds, Bradford, York and Manchester. A sample site is built first and shown free; prices start from £49.99.
+
+Hameed Web Design (hameed.pro, Sheffield) is a separate business from any other company with a similar name.
+
+## Pages
+
+- [Home](https://hameed.pro/): who we are and recent work
+- [Websites](https://hameed.pro/websites/): sample sites and prices
+- [Get a quote](https://hameed.pro/quote/): request a website
+- [Free tools](https://hameed.pro/tools/): free tools for restaurants, takeaways and salons
